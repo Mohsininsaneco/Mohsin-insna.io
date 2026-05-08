@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohsin Insan | Economics Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --primary:#185FA5;--primary-light:#E6F1FB;--primary-dark:#0C447C;
+    --teal:#0F6E56;--teal-light:#E1F5EE;
+    --text:#1a1a1a;--text-muted:#5f5f5f;--text-light:#9a9a9a;
+    --bg:#f9f9f7;--white:#ffffff;
+    --border:#e5e5e0;--radius:12px;--radius-sm:8px;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.7;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:100;padding:0 5%;}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .nav-logo{font-weight:600;font-size:15px;color:var(--text);text-decoration:none;}
+  .nav-logo span{color:var(--primary);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{text-decoration:none;font-size:14px;color:var(--text-muted);transition:color 0.2s;}
+  .nav-links a:hover{color:var(--primary);}
+  .nav-cta{background:var(--primary);color:#fff;padding:8px 18px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--primary-dark);}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;background:var(--white);}
+  .hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .hero-tag{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-size:12px;font-weight:500;padding:4px 12px;border-radius:99px;margin-bottom:16px;}
+  .hero h1{font-size:48px;font-weight:700;line-height:1.15;margin-bottom:16px;}
+  .hero h1 span{color:var(--primary);}
+  .hero p{font-size:16px;color:var(--text-muted);margin-bottom:28px;max-width:460px;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{background:var(--primary);color:#fff;padding:12px 24px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:500;transition:background 0.2s;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-outline{border:1.5px solid var(--border);color:var(--text);padding:12px 24px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s;}
+  .btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+  .hero-card{background:var(--bg);border-radius:var(--radius);padding:28px;border:1px solid var(--border);}
+  .hero-card .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .stat-box{background:var(--white);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border);text-align:center;}
+  .stat-box .n{font-size:22px;font-weight:700;color:var(--primary);}
+  .stat-box .l{font-size:11px;color:var(--text-muted);margin-top:2px;}
+  .avatar{width:64px;height:64px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--primary-dark);margin-bottom:12px;}
+  .hero-card h3{font-size:15px;font-weight:600;}
+  .hero-card p{font-size:13px;color:var(--text-muted);margin-top:4px;}
+
+  /* SECTIONS */
+  section{padding:80px 5%;}
+  .section-inner{max-width:1100px;margin:auto;}
+  .section-label{font-size:12px;font-weight:500;color:var(--primary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+  .section-title{font-size:32px;font-weight:700;margin-bottom:12px;}
+  .section-sub{font-size:16px;color:var(--text-muted);max-width:540px;margin-bottom:48px;}
+
+  /* ABOUT */
+  .about{background:var(--bg);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .about-text p{font-size:15px;color:var(--text-muted);margin-bottom:14px;}
+  .skills-grid{display:flex;flex-direction:column;gap:10px;}
+  .skill-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .skill-name{font-size:13px;font-weight:500;}
+  .skill-bar-wrap{flex:1;margin:0 14px;height:4px;background:var(--border);border-radius:99px;overflow:hidden;}
+  .skill-bar{height:100%;background:var(--primary);border-radius:99px;}
+  .skill-level{font-size:11px;color:var(--text-light);}
+
+  /* EXPERIENCE */
+  .experience{background:var(--white);}
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .tl-item{display:grid;grid-template-columns:160px 1fr;gap:24px;position:relative;padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-date{font-size:12px;color:var(--text-light);padding-top:4px;text-align:right;}
+  .tl-content{border-left:2px solid var(--border);padding-left:24px;position:relative;}
+  .tl-content::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--white);}
+  .tl-org{font-size:12px;color:var(--primary);font-weight:500;margin-bottom:2px;}
+  .tl-role{font-size:15px;font-weight:600;margin-bottom:6px;}
+  .tl-desc{font-size:13px;color:var(--text-muted);line-height:1.7;}
+  .tl-desc li{margin-bottom:4px;margin-left:16px;}
+
+  /* PROJECTS */
+  .projects{background:var(--bg);}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+  .project-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:transform 0.2s,box-shadow 0.2s;}
+  .project-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.07);}
+  .project-tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:12px;}
+  .tag-blue{background:var(--primary-light);color:var(--primary-dark);}
+  .tag-teal{background:var(--teal-light);color:var(--teal);}
+  .tag-amber{background:#FAEEDA;color:#633806;}
+  .project-card h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+  .project-card p{font-size:13px;color:var(--text-muted);margin-bottom:14px;}
+  .project-tools{display:flex;flex-wrap:wrap;gap:6px;}
+  .tool-badge{font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:2px 8px;color:var(--text-muted);}
+  .project-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--primary);text-decoration:none;margin-top:12px;font-weight:500;}
+  .project-link:hover{text-decoration:underline;}
+
+  /* CONTACT */
+  .contact{background:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:14px;}
+  .contact-item{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-muted);}
+  .contact-item a{color:var(--primary);text-decoration:none;}
+  .contact-icon{width:36px;height:36px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .contact-form{display:flex;flex-direction:column;gap:12px;}
+  .contact-form input,.contact-form textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'Inter',sans-serif;font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:border 0.2s;}
+  .contact-form input:focus,.contact-form textarea:focus{border-color:var(--primary);}
+  .contact-form textarea{height:120px;resize:vertical;}
+  .contact-form button{background:var(--primary);color:#fff;border:none;padding:12px;border-radius:99px;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s;}
+  .contact-form button:hover{background:var(--primary-dark);}
+
+  /* FOOTER */
+  footer{background:var(--text);color:#ccc;text-align:center;padding:28px 5%;font-size:13px;}
+  footer span{color:var(--primary-light);}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .tl-item{grid-template-columns:1fr;}
+    .tl-date{text-align:left;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#"><span>M</span>ohsin Insan</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:insanmohsin25@gmail.com">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">MPhil Economics · NUST Islamabad</span>
+      <h1>Economics<br/>Researcher &<br/><span>Policy Analyst</span></h1>
+      <p>Specialising in labour migration, wage dynamics, and demographic transitions in Pakistan. Combining rigorous econometrics with field research to drive evidence-based policy.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects">View Projects</a>
+        <a class="btn-outline" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">MI</div>
+      <h3>Mohsin Insan</h3>
+      <p>Labour Migration · Econometrics · Development Policy</p>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="n">120+</div><div class="l">Survey Respondents</div></div>
+        <div class="stat-box"><div class="n">40+</div><div class="l">KIIs Conducted</div></div>
+        <div class="stat-box"><div class="n">3+</div><div class="l">Research Projects</div></div>
+        <div class="stat-box"><div class="n">IOM</div><div class="l">Field Experience</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Who I Am</h2>
+    <p class="section-sub">An applied economist with a passion for migration research and development policy in South Asia.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an MPhil Economics candidate at NUST Islamabad, working on my thesis on <strong>Labour Migration and Wage Dynamics in Pakistan</strong>. My research sits at the intersection of labour economics, demography, and development policy.</p>
+        <p>I have hands-on field research experience from a collaborative NUST–IOM Pakistan project, where I collected and validated survey data across multiple districts and conducted in-depth Key Informant Interviews with community leaders and migration officials.</p>
+        <p>My goal is to produce rigorous quantitative research that directly informs policymakers on migration, population planning, and social-sector investment in Pakistan.</p>
+        <br/>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:12px;background:var(--primary-light);color:var(--primary-dark);padding:4px 10px;border-radius:6px;">English — Fluent</span>
+          <span style="font-size:12px;background:var(--primary-light);color:var(--primary-dark);padding:4px 10px;border-radius:6px;">Urdu — Fluent</span>
+          <span style="font-size:12px;background:var(--primary-light);color:var(--primary-dark);padding:4px 10px;border-radius:6px;">Pashto — Native</span>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item"><span class="skill-name">STATA</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div><span class="skill-level">Advanced</span></div>
+        <div class="skill-item"><span class="skill-name">MS Excel</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div><span class="skill-level">Advanced</span></div>
+        <div class="skill-item"><span class="skill-name">EViews</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div><span class="skill-level">Intermediate</span></div>
+        <div class="skill-item"><span class="skill-name">R</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div><span class="skill-level">Intermediate</span></div>
+        <div class="skill-item"><span class="skill-name">ODK (Field Data)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div><span class="skill-level">Proficient</span></div>
+        <div class="skill-item"><span class="skill-name">LaTeX</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div><span class="skill-level">Intermediate</span></div>
+        <div class="skill-item"><span class="skill-name">Policy Report Writing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div><span class="skill-level">Advanced</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Research & Work History</h2>
+    <p class="section-sub">Academic and professional milestones that shaped my research approach.</p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">Sept 2025 – Present</div>
+        <div class="tl-content">
+          <div class="tl-org">NUST, Islamabad</div>
+          <div class="tl-role">MPhil Economics Candidate</div>
+          <div class="tl-desc">Thesis: Labour Migration and Wage Dynamics in Pakistan. Coursework in Advanced Econometrics, Development Economics, Labour Economics, and Research Methods.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Apr – Jul 2025</div>
+        <div class="tl-content">
+          <div class="tl-org">Amal Academy, Islamabad</div>
+          <div class="tl-role">Career-Prep Fellow</div>
+          <div class="tl-desc">150+ hours of structured professional development covering analytical thinking, data-driven decision-making, and workplace communication. Delivered team-based presentations and performance evaluations.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Nov 2024 – Feb 2025</div>
+        <div class="tl-content">
+          <div class="tl-org">IOM Pakistan – NUST Collaborative Project</div>
+          <div class="tl-role">Data Enumerator & Field Researcher</div>
+          <div class="tl-desc">
+            <ul>
+              <li>Collected and validated survey data from 120+ respondents across multiple districts using ODK-based mobile tools, maintaining error rate below 2%.</li>
+              <li>Conducted 40+ Key Informant Interviews (KIIs) with community leaders and migration officials.</li>
+              <li>Co-authored a policy brief submitted to project stakeholders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Sept 2023 – Jan 2024</div>
+        <div class="tl-content">
+          <div class="tl-org">IIUI, Department of Economics</div>
+          <div class="tl-role">Research Intern</div>
+          <div class="tl-desc">Assisted faculty with systematic literature reviews, regression analysis on panel datasets using STATA, and preparation of diagnostic tables for research papers.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2021 – 2025</div>
+        <div class="tl-content">
+          <div class="tl-org">International Islamic University Islamabad</div>
+          <div class="tl-role">BSc Economics</div>
+          <div class="tl-desc">Coursework in Econometrics, Statistics, Financial Economics, Microeconomics, and Macroeconomics.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Research & Academic Work</h2>
+    <p class="section-sub">Applied econometrics projects combining real-world data with rigorous methods.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-tag tag-blue">MPhil Thesis — In Progress</span>
+        <h3>Labour Migration & Wage Dynamics in Pakistan</h3>
+        <p>Investigating the causal relationship between district-level labour out-migration and wage dynamics using panel data methods and IV estimation on Pakistan microdata.</p>
+        <div class="project-tools">
+          <span class="tool-badge">STATA</span>
+          <span class="tool-badge">Panel Data</span>
+          <span class="tool-badge">IV Estimation</span>
+          <span class="tool-badge">PBS Microdata</span>
+        </div>
+        <a class="project-link" href="#">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <span class="project-tag tag-teal">Econometric Analysis</span>
+        <h3>Consumption Function of India</h3>
+        <p>Estimated India's aggregate consumption function using OLS and ARDL models on World Bank time-series data (1980–2020). Found a long-run MPC of ~0.78, consistent with Keynesian theory. Full diagnostic tests included.</p>
+        <div class="project-tools">
+          <span class="tool-badge">STATA</span>
+          <span class="tool-badge">EViews</span>
+          <span class="tool-badge">OLS</span>
+          <span class="tool-badge">ARDL</span>
+          <span class="tool-badge">Johansen Test</span>
+        </div>
+        <a class="project-link" href="#">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <span class="project-tag tag-amber">Policy Brief</span>
+        <h3>Demographic Transitions in Pakistan (1972–2023)</h3>
+        <p>Analysed trends in TFR, infant mortality, and life expectancy across five census periods. Identified a delayed demographic dividend relative to South Asian peers, with policy recommendations for population planning.</p>
+        <div class="project-tools">
+          <span class="tool-badge">R (ggplot2)</span>
+          <span class="tool-badge">Excel</span>
+          <span class="tool-badge">PBS Data</span>
+          <span class="tool-badge">UN Population</span>
+        </div>
+        <a class="project-link" href="#">View on GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-sub">Open to research collaborations, policy consultancies, and academic opportunities.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><strong>Email</strong><br/><a href="mailto:insanmohsin25@gmail.com">insanmohsin25@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div><strong>LinkedIn</strong><br/><a href="https://linkedin.com/in/mohsininsan" target="_blank">linkedin.com/in/mohsininsan</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Location</strong><br/>Islamabad, Pakistan</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Phone</strong><br/>+92-341-5416562</div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your Message"></textarea>
+        <button type="button">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Mohsin Insan</span> · Economics Researcher · Islamabad, Pakistan</p>
+  <p style="margin-top:6px;font-size:12px;color:#666;">"Turning data into policy. One regression at a time."</p>
+</footer>
+
+</body>
+</html>
